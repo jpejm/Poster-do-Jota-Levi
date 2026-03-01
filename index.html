@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jota & Levi — 8ºA 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#050505; display:flex; justify-content:center; align-items:center; min-height:100vh; padding:20px; }
+
+  .poster {
+    width:600px; height:920px;
+    background:#0d0d0d;
+    position:relative; overflow:hidden;
+    border:3px solid #00c853;
+    animation:flicker 10s infinite;
+  }
+  @keyframes flicker { 0%,94%,100%{opacity:1} 95%{opacity:.92} 97%{opacity:1} 98.5%{opacity:.95} }
+
+  /* Grain */
+  .poster::before { content:''; position:absolute; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E"); background-size:200px; z-index:10; pointer-events:none; opacity:.35; }
+
+  .bg { position:absolute; inset:0; background: radial-gradient(ellipse at 15% 85%,rgba(0,200,83,.12) 0%,transparent 55%), radial-gradient(ellipse at 85% 15%,rgba(0,200,83,.07) 0%,transparent 50%), linear-gradient(180deg,#0d0d0d 0%,#141414 50%,#0d0d0d 100%); }
+  .s1 { position:absolute; top:0; left:-10px; width:10px; height:100%; background:#00c853; transform:skewX(-2deg); z-index:3; }
+  .s2 { position:absolute; top:0; left:18px; width:3px; height:100%; background:#00c853; opacity:.3; transform:skewX(-2deg); z-index:3; }
+  .lines { position:absolute; inset:0; z-index:2; background-image:repeating-linear-gradient(0deg,transparent,transparent 30px,rgba(255,255,255,.015) 30px,rgba(255,255,255,.015) 31px); }
+  .deco { position:absolute; right:-20px; top:160px; font-size:280px; opacity:.04; z-index:4; transform:rotate(10deg); user-select:none; filter:grayscale(1); }
+
+  /* TOP */
+  .top { position:absolute; top:0; left:0; right:0; height:56px; background:#00c853; display:flex; align-items:center; padding:0 36px; z-index:8; gap:12px; }
+  .top span { font-family:'Space Mono',monospace; font-size:10px; color:#000; letter-spacing:4px; font-weight:700; }
+  .dot { width:8px; height:8px; border-radius:50%; background:#000; flex-shrink:0; }
+
+  /* TÍTULO PRINCIPAL */
+  .main { position:absolute; top:68px; left:36px; right:36px; z-index:6; }
+
+  .names-svg { display:block; width:100%; overflow:visible; margin-bottom:10px; }
+
+  .slogan {
+    font-family:'Space Mono',monospace;
+    font-size:15px; font-weight:700;
+    color:#ffd600;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    margin-bottom:6px;
+    display:block;
+  }
+
+  .posicionamento {
+    display:inline-block;
+    background:#00c853;
+    padding:6px 20px;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:22px;
+    letter-spacing:5px;
+    color:#000;
+  }
+
+  /* STAMP */
+  .stamp { position:absolute; top:250px; right:36px; z-index:7; width:88px; height:88px; border:4px solid rgba(0,200,83,.5); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; transform:rotate(12deg); gap:2px; }
+  .stamp span { font-family:'Space Mono',monospace; font-size:8.5px; color:rgba(0,200,83,.5); letter-spacing:1.5px; font-weight:700; text-align:center; line-height:1.4; }
+  .stamp .big { font-size:13px; }
+
+  /* BADGE */
+  .badge { position:absolute; top:308px; left:36px; z-index:6; display:flex; gap:10px; align-items:center; }
+  .bn { font-family:'Space Mono',monospace; font-size:11px; color:#000; background:#00c853; padding:4px 12px; letter-spacing:2px; font-weight:700; }
+  .bt { font-family:'Space Mono',monospace; font-size:10px; color:rgba(240,240,234,.35); letter-spacing:2px; }
+
+  /* DIVISORES */
+  .div-green { left:36px; right:36px; height:2px; background:linear-gradient(90deg,#00c853,#ffd600,transparent); z-index:6; position:absolute; }
+  .div-green::before { position:absolute; top:-11px; left:50%; transform:translateX(-50%); background:#0d0d0d; padding:0 14px; font-family:'Space Mono',monospace; font-size:9px; color:#00c853; letter-spacing:3px; white-space:nowrap; }
+
+  .div-red { left:36px; right:36px; height:2px; background:linear-gradient(90deg,#cc2200,#ff4422,transparent); z-index:6; position:absolute; }
+  .div-red::before { position:absolute; top:-11px; left:50%; transform:translateX(-50%); background:#0d0d0d; padding:0 14px; font-family:'Space Mono',monospace; font-size:9px; color:#cc2200; letter-spacing:3px; white-space:nowrap; }
+
+  /* COMPROMISSOS */
+  .comp { position:absolute; left:36px; right:36px; z-index:6; top:362px; }
+  .block-label { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:4px; margin-bottom:14px; color:#00c853; }
+  .comp-item { display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; }
+  .comp-num { font-family:'Bebas Neue',sans-serif; font-size:28px; color:#00c853; line-height:1; flex-shrink:0; width:22px; text-align:right; }
+  .comp-txt { font-family:'Space Mono',monospace; font-size:10.5px; color:rgba(240,240,234,.85); line-height:1.55; }
+  .comp-txt strong { color:#f0f0ea; font-size:11.5px; display:block; margin-bottom:2px; }
+
+  /* BLOCO FINAL — PROMESSAS */
+  .final { position:absolute; left:36px; right:36px; z-index:6; }
+  .final-box {
+    border:1.5px solid rgba(0,200,83,.25);
+    border-radius:4px;
+    padding:16px 20px;
+    background:rgba(0,200,83,.04);
+  }
+  .final-label { font-family:'Space Mono',monospace; font-size:9px; color:#00c853; letter-spacing:4px; margin-bottom:10px; }
+  .final-quote {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:22px;
+    color:#f0f0ea;
+    letter-spacing:2px;
+    line-height:1.2;
+  }
+  .final-quote em { color:#ffd600; font-style:normal; }
+
+  /* AVISO BENÍCIO */
+  .aviso { position:absolute; left:36px; right:36px; z-index:6; border-left:3px solid #cc2200; padding-left:16px; }
+  .aviso-label { font-family:'Space Mono',monospace; font-size:9px; color:#cc2200; letter-spacing:4px; margin-bottom:10px; }
+  .aviso-item { display:flex; gap:10px; margin-bottom:7px; }
+  .xm { color:#cc2200; font-family:'Space Mono',monospace; font-size:11px; font-weight:700; flex-shrink:0; }
+  .atxt { font-family:'Space Mono',monospace; font-size:10px; color:rgba(240,240,234,.45); line-height:1.5; }
+  .atxt strong { color:rgba(204,34,0,.8); }
+
+  .tag { position:absolute; bottom:96px; right:36px; font-family:'Bebas Neue',sans-serif; font-size:18px; color:rgba(0,200,83,.18); letter-spacing:4px; z-index:6; transform:rotate(-1.5deg); }
+
+  /* BOTTOM */
+  .bot { position:absolute; bottom:0; left:0; right:0; height:76px; background:#00c853; display:flex; align-items:center; padding:0 36px; z-index:8; gap:18px; }
+  .rdot { width:38px; height:38px; border-radius:50%; background:#000; border:5px solid #004d22; position:relative; flex-shrink:0; }
+  .rdot::after { content:''; position:absolute; inset:5px; border-radius:50%; background:#00c853; }
+  .btxt { font-family:'Space Mono',monospace; font-size:9.5px; color:#000; letter-spacing:2px; font-weight:700; line-height:1.7; }
+  .byr { margin-left:auto; font-family:'Bebas Neue',sans-serif; font-size:46px; color:rgba(0,0,0,.25); letter-spacing:2px; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="bg"></div>
+  <div class="s1"></div><div class="s2"></div>
+  <div class="lines"></div>
+  <div class="deco">🏆</div>
+
+  <!-- TOPO -->
+  <div class="top">
+    <div class="dot"></div>
+    <span>Eleição 2026 &nbsp;◆&nbsp; Representante de Classe &nbsp;◆&nbsp; 8ºA</span>
+    <div class="dot"></div>
+  </div>
+
+  <!-- TÍTULO -->
+  <div class="main">
+    <svg class="names-svg" viewBox="0 0 528 110" overflow="visible">
+      <text x="0" y="95" font-family="Bebas Neue,sans-serif" font-size="110" fill="#f0f0ea"
+        textLength="528" lengthAdjust="spacingAndGlyphs"
+        style="filter:drop-shadow(5px 5px 0 #00c853)">JOTA &amp; LEVI</text>
+    </svg>
+    <span class="slogan">Representar é agir.</span>
+    <div class="posicionamento">◆ OS REPRESENTANTES DO 8ºA ◆</div>
+  </div>
+
+  <!-- STAMP -->
+  <div class="stamp">
+    <span>A</span><span class="big">DUPLA</span><span>CERTA</span>
+  </div>
+
+  <!-- BADGE -->
+  <div class="badge">
+    <span class="bn">2026</span>
+    <span class="bt">// TURMA BEM REPRESENTADA</span>
+  </div>
+
+  <!-- DIV POR QUE -->
+  <div class="div-green" style="top:342px;">
+    <span style="content:''; position:absolute; top:-11px; left:50%; transform:translateX(-50%); background:#0d0d0d; padding:0 14px; font-family:'Space Mono',monospace; font-size:9px; color:#00c853; letter-spacing:3px; white-space:nowrap; display:block;">◆ POR QUE JOTA &amp; LEVI ◆</span>
+  </div>
+
+  <!-- RAZÕES -->
+  <div class="comp">
+    <div class="comp-item">
+      <span class="comp-num">1</span>
+      <span class="comp-txt">
+        <strong>Organização de verdade</strong>
+        Turma alinhada funciona melhor. Bagunça não constrói resultado.
+      </span>
+    </div>
+    <div class="comp-item">
+      <span class="comp-num">2</span>
+      <span class="comp-txt">
+        <strong>Liderança firme</strong>
+        Quando precisa falar, a gente fala. Quando precisa resolver, a gente resolve.
+      </span>
+    </div>
+    <div class="comp-item">
+      <span class="comp-num">3</span>
+      <span class="comp-txt">
+        <strong>Estratégia, não improviso</strong>
+        Pensar antes de agir. Agir com propósito.
+      </span>
+    </div>
+    <div class="comp-item">
+      <span class="comp-num">4</span>
+      <span class="comp-txt">
+        <strong>Voz da turma</strong>
+        O que é da sala chega onde precisa chegar.
+      </span>
+    </div>
+  </div>
+
+  <!-- DIV FINAL -->
+  <div class="div-green" style="top:580px;"></div>
+
+  <!-- BLOCO FINAL -->
+  <div class="final" style="top:598px;">
+    <div class="final-box">
+      <div class="final-label">// ANTES DE VOTAR, PENSE</div>
+      <div class="final-quote">
+        Promessas sem histórico<br>
+        não constroem <em>resultados.</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIV AVISO -->
+  <div class="div-red" style="top:700px;">
+    <span style="position:absolute; top:-11px; left:50%; transform:translateX(-50%); background:#0d0d0d; padding:0 14px; font-family:'Space Mono',monospace; font-size:9px; color:#cc2200; letter-spacing:3px; white-space:nowrap;">✖ FIQUE ESPERTO ✖</span>
+  </div>
+
+  <!-- AVISOS -->
+  <div class="aviso" style="top:720px;">
+    <div class="aviso-item"><span class="xm">✖</span><span class="atxt"><strong>Promete, promete... e some</strong> — na hora H, cadê eles?</span></div>
+    <div class="aviso-item"><span class="xm">✖</span><span class="atxt"><strong>Aparecem só na hora do voto</strong> — depois, invisíveis</span></div>
+    <div class="aviso-item"><span class="xm">✖</span><span class="atxt"><strong>Desperdício de voto</strong> — você tem uma chance, não jogue fora</span></div>
+    <div class="aviso-item"><span class="xm">⚠</span><span class="atxt"><strong>Cuidado com quem você nunca viu fazer nada</strong> — carisma não representa ninguém</span></div>
+  </div>
+
+  <div class="tag">AUTÊNTICO • SEM FRESCURA • 2026</div>
+
+  <!-- BOTTOM -->
+  <div class="bot">
+    <div class="rdot"></div>
+    <div class="btxt">JOTA &amp; LEVI — CANDIDATOS OFICIAIS<br>REPRESENTANTE DE CLASSE · 8ºA · 2026</div>
+    <div class="byr">26</div>
+  </div>
+</div>
+</body>
+</html>
